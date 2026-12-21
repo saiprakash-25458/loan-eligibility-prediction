@@ -1,0 +1,280 @@
+{
+    "best_model_name": "Voting Classifier (Soft)",
+    "best_metrics": {
+        "Accuracy": 0.8699,
+        "Precision": 0.8632,
+        "Recall": 0.9647,
+        "F1_Score": 0.9111,
+        "ROC_AUC": 0.8805,
+        "CV_F1_Mean": 0.8666,
+        "CV_F1_Std": 0.0265,
+        "Confusion_Matrix": [
+            [
+                25,
+                13
+            ],
+            [
+                3,
+                82
+            ]
+        ],
+        "Is_Ensemble": true
+    },
+    "all_results": {
+        "Logistic Regression": {
+            "Accuracy": 0.8699,
+            "Precision": 0.8485,
+            "Recall": 0.9882,
+            "F1_Score": 0.913,
+            "ROC_AUC": 0.8669,
+            "CV_F1_Mean": 0.8604,
+            "CV_F1_Std": 0.0223,
+            "Confusion_Matrix": [
+                [
+                    23,
+                    15
+                ],
+                [
+                    1,
+                    84
+                ]
+            ],
+            "Is_Ensemble": false
+        },
+        "Decision Tree": {
+            "Accuracy": 0.8211,
+            "Precision": 0.8182,
+            "Recall": 0.9529,
+            "F1_Score": 0.8804,
+            "ROC_AUC": 0.811,
+            "CV_F1_Mean": 0.8586,
+            "CV_F1_Std": 0.0285,
+            "Confusion_Matrix": [
+                [
+                    20,
+                    18
+                ],
+                [
+                    4,
+                    81
+                ]
+            ],
+            "Is_Ensemble": false
+        },
+        "Support Vector Classifier": {
+            "Accuracy": 0.8455,
+            "Precision": 0.8235,
+            "Recall": 0.9882,
+            "F1_Score": 0.8984,
+            "ROC_AUC": 0.8687,
+            "CV_F1_Mean": 0.8627,
+            "CV_F1_Std": 0.0243,
+            "Confusion_Matrix": [
+                [
+                    20,
+                    18
+                ],
+                [
+                    1,
+                    84
+                ]
+            ],
+            "Is_Ensemble": false
+        },
+        "Random Forest (Bagging)": {
+            "Accuracy": 0.8618,
+            "Precision": 0.8542,
+            "Recall": 0.9647,
+            "F1_Score": 0.9061,
+            "ROC_AUC": 0.8635,
+            "CV_F1_Mean": 0.8697,
+            "CV_F1_Std": 0.03,
+            "Confusion_Matrix": [
+                [
+                    24,
+                    14
+                ],
+                [
+                    3,
+                    82
+                ]
+            ],
+            "Is_Ensemble": true
+        },
+        "Extra Trees": {
+            "Accuracy": 0.8618,
+            "Precision": 0.84,
+            "Recall": 0.9882,
+            "F1_Score": 0.9081,
+            "ROC_AUC": 0.8721,
+            "CV_F1_Mean": 0.8691,
+            "CV_F1_Std": 0.0259,
+            "Confusion_Matrix": [
+                [
+                    22,
+                    16
+                ],
+                [
+                    1,
+                    84
+                ]
+            ],
+            "Is_Ensemble": true
+        },
+        "Gradient Boosting": {
+            "Accuracy": 0.8293,
+            "Precision": 0.8404,
+            "Recall": 0.9294,
+            "F1_Score": 0.8827,
+            "ROC_AUC": 0.8474,
+            "CV_F1_Mean": 0.8578,
+            "CV_F1_Std": 0.0294,
+            "Confusion_Matrix": [
+                [
+                    23,
+                    15
+                ],
+                [
+                    6,
+                    79
+                ]
+            ],
+            "Is_Ensemble": true
+        },
+        "AdaBoost": {
+            "Accuracy": 0.8537,
+            "Precision": 0.8317,
+            "Recall": 0.9882,
+            "F1_Score": 0.9032,
+            "ROC_AUC": 0.8711,
+            "CV_F1_Mean": 0.8703,
+            "CV_F1_Std": 0.0271,
+            "Confusion_Matrix": [
+                [
+                    21,
+                    17
+                ],
+                [
+                    1,
+                    84
+                ]
+            ],
+            "Is_Ensemble": true
+        },
+        "Voting Classifier (Soft)": {
+            "Accuracy": 0.8699,
+            "Precision": 0.8632,
+            "Recall": 0.9647,
+            "F1_Score": 0.9111,
+            "ROC_AUC": 0.8805,
+            "CV_F1_Mean": 0.8666,
+            "CV_F1_Std": 0.0265,
+            "Confusion_Matrix": [
+                [
+                    25,
+                    13
+                ],
+                [
+                    3,
+                    82
+                ]
+            ],
+            "Is_Ensemble": true
+        },
+        "Stacking Classifier": {
+            "Accuracy": 0.8618,
+            "Precision": 0.8469,
+            "Recall": 0.9765,
+            "F1_Score": 0.9071,
+            "ROC_AUC": 0.8743,
+            "CV_F1_Mean": 0.8639,
+            "CV_F1_Std": 0.0243,
+            "Confusion_Matrix": [
+                [
+                    23,
+                    15
+                ],
+                [
+                    2,
+                    83
+                ]
+            ],
+            "Is_Ensemble": true
+        }
+    },
+    "feature_importances": [
+        {
+            "feature": "x5_1.0",
+            "importance": 0.2298
+        },
+        {
+            "feature": "x5_0.0",
+            "importance": 0.2228
+        },
+        {
+            "feature": "Loan_to_Income_Ratio",
+            "importance": 0.0631
+        },
+        {
+            "feature": "log_Total_Income",
+            "importance": 0.0469
+        },
+        {
+            "feature": "Balance_Income",
+            "importance": 0.0452
+        },
+        {
+            "feature": "log_ApplicantIncome",
+            "importance": 0.0441
+        },
+        {
+            "feature": "log_LoanAmount",
+            "importance": 0.0437
+        },
+        {
+            "feature": "Total_Income",
+            "importance": 0.0437
+        },
+        {
+            "feature": "ApplicantIncome",
+            "importance": 0.0423
+        },
+        {
+            "feature": "EMI",
+            "importance": 0.0392
+        },
+        {
+            "feature": "LoanAmount",
+            "importance": 0.0319
+        },
+        {
+            "feature": "log_CoapplicantIncome",
+            "importance": 0.0288
+        },
+        {
+            "feature": "CoapplicantIncome",
+            "importance": 0.0286
+        },
+        {
+            "feature": "x6_Semiurban",
+            "importance": 0.0142
+        },
+        {
+            "feature": "Loan_Amount_Term",
+            "importance": 0.0127
+        }
+    ],
+    "dataset_summary": {
+        "total_samples": 614,
+        "train_samples": 491,
+        "test_samples": 123,
+        "approval_rate": 0.6873,
+        "features_engineered": [
+            "Total_Income (Applicant + Coapplicant)",
+            "EMI (Estimated Monthly Installment)",
+            "Balance_Income (Total_Income - EMI)",
+            "Loan_to_Income_Ratio",
+            "Log-Transformed Financial Features"
+        ]
+    }
+}

@@ -1,0 +1,361 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 8608 >>
+stream
+q 0.14 0.38 0.92 rg 45.00 816.89 505.28 2.00 re f Q
+q 0.40 0.45 0.55 rg BT /F3 8 Tf 45.00 803.89 Td (Loan Eligibility Prediction Using Ensemble Classification Techniques) Tj ET Q
+q 0.40 0.45 0.55 rg BT /F1 8.5 Tf 515.28 30.00 Td (Page 1) Tj ET Q
+q 0.50 0.55 0.65 rg BT /F1 8 Tf 45.00 30.00 Td (Department of Computer Science / Machine Learning Project Documentation) Tj ET Q
+q 0.85 0.88 0.92 RG 0.80 w 45.00 42.00 m 550.28 42.00 l S Q
+q 0.94 0.96 1.00 rg 0.75 0.85 0.98 RG 1.00 w 45.00 706.89 505.28 85.00 re B Q
+q 0.14 0.38 0.92 rg BT /F2 9 Tf 60.00 771.89 Td (TECHNICAL PROJECT REPORT & VIVA DEFENSE GUIDE) Tj ET Q
+q 0.06 0.15 0.35 rg BT /F2 14 Tf 60.00 749.89 Td (Machine Learning-Based Loan Eligibility Prediction Using) Tj ET Q
+q 0.06 0.15 0.35 rg BT /F2 14 Tf 60.00 733.89 Td (Ensemble Techniques) Tj ET Q
+q 0.35 0.40 0.50 rg BT /F1 9 Tf 60.00 716.89 Td (Author: Sai Prasanth | Tech Stack: Python 3, Scikit-Learn, Flask | Architecture: Full-Stack Web + REST API) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 671.89 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 674.89 Td (1. Executive Summary & Project Purpose) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 668.89 m 550.28 668.89 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 658.89 Td (Credit underwriting is an essential operational pillar in modern retail banking. Manual) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 645.39 Td (evaluation of creditworthiness is notoriously slow, costly, and vulnerable to human bias. This) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 631.89 Td (project delivers an automated, end-to-end Machine Learning web platform designed to evaluate) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 618.39 Td (borrower loan eligibility with superior predictive accuracy and transparent decision logic.) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 600.89 Td (Rather than deploying a generic single classifier, this project systematically benchmarks 9) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 587.39 Td (machine learning algorithms spanning traditional baselines, bagging \(Random Forest, Extra) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 573.89 Td (Trees\), boosting \(Gradient Boosting, AdaBoost\), and meta-ensembles \(Two-Tier Stacking, Soft) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 560.39 Td (Voting\). The resulting champion model achieves an empirical 86.99% Holdout Accuracy, 91.11%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 546.89 Td (F1-Score, and 88.05% ROC-AUC with a recall rate exceeding 96.47%.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 512.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 515.39 Td (2. Problem Statement & Novelty) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 509.39 m 550.28 509.39 l S Q
+q 0.95 0.97 1.00 rg 0.85 0.88 0.94 RG 1.00 w 45.00 432.39 505.28 67.00 re B Q
+q 0.14 0.38 0.92 rg 45.00 432.39 4.00 67.00 re f Q
+q 0.14 0.38 0.92 rg BT /F2 9.5 Tf 57.00 484.39 Td (Core Research Objective) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 469.39 Td (How can commercial lending institutions automate underwriting decisions with) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 456.89 Td (institutional accuracy while satisfying regulatory explainability standards \(e.g., Fair) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 444.39 Td (Lending regulations, Equal Credit Opportunity Act, GDPR Article 22\)?) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 421.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 422.39 Td (Traditional Limitations: Conventional academic models output an arbitrary binary label) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 409.89 Td (\(0/1\) without economic justification, offering zero recourse for rejected applicants.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 394.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 395.39 Td (Our Novel Solution: Implements Explainable AI \(XAI\) breaking down exact contributing risk) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 382.89 Td (factors and generates counterfactual financial recommendations to assist borrowers.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 351.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 354.39 Td (3. Dataset Schema & Characteristics) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 348.39 m 550.28 348.39 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 338.39 Td (The models are trained and validated on the official benchmark Loan Prediction dataset \(614) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 324.89 Td (historical loan applications\) containing demographic, financial, and credit records:) Tj ET Q
+q 0.93 0.95 0.98 rg 0.78 0.82 0.88 RG 1.00 w 45.00 287.39 505.00 20.00 re B Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 50.00 293.39 Td (Feature) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 160.00 293.39 Td (Data Type) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 270.00 293.39 Td (Underwriting Context / Economic Meaning) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 270.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 275.39 Td (Gender, Married) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 275.39 Td (Categorical) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 275.39 Td (Demographic profile and marital co-obligation status.) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 253.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 258.39 Td (Dependents) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 258.39 Td (Categorical \(0, 1, 2, 3+\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 258.39 Td (Household living expense burden.) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 236.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 241.39 Td (Education) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 241.39 Td (Categorical) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 241.39 Td (Educational attainment \(Graduate vs. Non-Graduate\).) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 219.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 224.39 Td (Self_Employed) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 224.39 Td (Categorical) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 224.39 Td (Employment stability indicator \(Salaried vs. Business Owner\).) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 202.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 207.39 Td (ApplicantIncome) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 207.39 Td (Continuous \($\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 207.39 Td (Primary applicant's gross monthly revenue.) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 185.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 190.39 Td (CoapplicantIncome) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 190.39 Td (Continuous \($\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 190.39 Td (Secondary co-borrower monthly income buffer.) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 168.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 173.39 Td (LoanAmount) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 173.39 Td (Continuous \($K\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 173.39 Td (Requested principal loan capital in thousands.) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 151.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 156.39 Td (Loan_Amount_Term) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 156.39 Td (Continuous \(Months\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 156.39 Td (Duration of installment repayment \(120 to 480 months\).) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 134.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 139.39 Td (Credit_History) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 139.39 Td (Binary \(1.0 / 0.0\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 139.39 Td (Past compliance record \(1.0 = Clean; 0.0 = Defaults/Delinquent\).) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 117.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 122.39 Td (Property_Area) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 160.00 122.39 Td (Categorical) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 270.00 122.39 Td (Collateral location type \(Urban, Semiurban, Rural\).) Tj ET Q
+q 0.91 0.95 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 100.39 505.00 17.00 re B Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 50.00 105.39 Td (Loan_Status \(Target\)) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 160.00 105.39 Td (Binary \(Y / N\)) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 270.00 105.39 Td (Ground truth label: Loan Approved \(Y=1\) vs Rejected \(N=0\).) Tj ET Q
+
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 11725 >>
+stream
+q 0.14 0.38 0.92 rg 45.00 816.89 505.28 2.00 re f Q
+q 0.40 0.45 0.55 rg BT /F3 8 Tf 45.00 803.89 Td (Loan Eligibility Prediction Using Ensemble Classification Techniques) Tj ET Q
+q 0.40 0.45 0.55 rg BT /F1 8.5 Tf 515.28 30.00 Td (Page 2) Tj ET Q
+q 0.50 0.55 0.65 rg BT /F1 8 Tf 45.00 30.00 Td (Department of Computer Science / Machine Learning Project Documentation) Tj ET Q
+q 0.85 0.88 0.92 RG 0.80 w 45.00 42.00 m 550.28 42.00 l S Q
+q 0.14 0.38 0.92 rg 45.00 774.89 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 777.89 Td (4. Preprocessing & Domain Feature Engineering) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 771.89 m 550.28 771.89 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 761.89 Td (A common pitfall in standard projects is applying scalers/imputers before train/test) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 748.39 Td (splitting, causing severe data leakage. In our architecture, an 80/20 Stratified Split is) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 734.89 Td (performed first, and all transformations are encapsulated in a leak-free Scikit-Learn Pipeline) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 721.39 Td (fitted strictly on training data folds.) Tj ET Q
+q 0.12 0.25 0.55 rg BT /F2 10.5 Tf 45.00 695.89 Td (Mathematical Domain Ratios Formulated) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 680.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 681.89 Td (Total Household Income: Total_Income = ApplicantIncome + CoapplicantIncome \(Household) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 669.39 Td (underwriting capability\).) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 653.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 654.89 Td (Monthly Installment \(EMI\): EMI = \(LoanAmount * 1000\) / Loan_Amount_Term \(Approximate) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 642.39 Td (monthly repayment obligation\).) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 626.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 627.89 Td (Discretionary Balance Income: Balance_Income = Total_Income - EMI \(Net disposable living) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 615.39 Td (capital\).) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 599.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 600.89 Td (Debt-to-Income \(DTI\) Ratio: Loan_to_Income_Ratio = \(EMI / Total_Income\) * 100.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 585.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 586.39 Td (Log Transformations: log\(1 + x\) applied to right-skewed financial columns to normalize) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 573.89 Td (distributions.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 542.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 545.39 Td (5. Machine Learning Models & Ensemble Architectures) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 539.39 m 550.28 539.39 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 529.39 Td (We systematically compared 9 classification models to determine the optimal production balance) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 515.89 Td (between variance reduction, predictive power, and inference latency:) Tj ET Q
+q 0.93 0.95 0.98 rg 0.78 0.82 0.88 RG 1.00 w 45.00 478.39 505.00 20.00 re B Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 50.00 484.39 Td (Paradigm) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 140.00 484.39 Td (Algorithms Implemented) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 300.00 484.39 Td (Core Algorithmic Mechanism) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 461.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 466.39 Td (Baselines) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 140.00 466.39 Td (Logistic Regression, Decision Tree, SVC) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 300.00 466.39 Td (Linear probabilistic boundaries, recursive partitioning, maximal margin.) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 444.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 449.39 Td (Bagging) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 140.00 449.39 Td (Random Forest \(150 trees\), Extra Trees) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 300.00 449.39 Td (Bootstrapped parallel tree building with random feature subsets to slash variance.) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 427.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 432.39 Td (Boosting) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 140.00 432.39 Td (Gradient Boosting \(GBM\), AdaBoost) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 300.00 432.39 Td (Sequential additive modeling optimizing gradient loss on previous residuals.) Tj ET Q
+q 0.91 0.95 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 410.39 505.00 17.00 re B Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 50.00 415.39 Td (Meta-Ensembles) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 140.00 415.39 Td (Stacking Meta-Learner, Soft Voting) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 300.00 415.39 Td (Probabilistic argmax consensus across Linear, Bagging, and Boosting families.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 383.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 386.39 Td (6. Empirical Benchmark Results) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 380.39 m 550.28 380.39 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 370.39 Td (Evaluated on a 20% holdout test set \(123 unseen applicants\) with 5-Fold Stratified) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 356.89 Td (Cross-Validation:) Tj ET Q
+q 0.93 0.95 0.98 rg 0.78 0.82 0.88 RG 1.00 w 45.00 319.39 505.00 20.00 re B Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 50.00 325.39 Td (Model Architecture) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 195.00 325.39 Td (Category) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 275.00 325.39 Td (Accuracy) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 330.00 325.39 Td (Precision) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 385.00 325.39 Td (Recall) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 440.00 325.39 Td (F1-Score) Tj ET Q
+q 0.10 0.15 0.30 rg BT /F2 8.5 Tf 495.00 325.39 Td (ROC-AUC) Tj ET Q
+q 0.91 0.95 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 302.39 505.00 17.00 re B Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 50.00 307.39 Td (Voting Classifier \(Soft\) [BEST]) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 195.00 307.39 Td (Meta-Ensemble) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 275.00 307.39 Td (86.99%) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 330.00 307.39 Td (86.32%) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 385.00 307.39 Td (96.47%) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 440.00 307.39 Td (91.11%) Tj ET Q
+q 0.05 0.22 0.60 rg BT /F2 8 Tf 495.00 307.39 Td (88.05%) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 285.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 290.39 Td (Logistic Regression) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 290.39 Td (Baseline) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 290.39 Td (86.99%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 290.39 Td (86.32%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 290.39 Td (96.47%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 290.39 Td (91.11%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 290.39 Td (86.69%) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 268.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 273.39 Td (Extra Trees Classifier) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 273.39 Td (Bagging) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 273.39 Td (86.18%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 273.39 Td (85.42%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 273.39 Td (96.47%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 273.39 Td (90.81%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 273.39 Td (87.21%) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 251.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 256.39 Td (Stacking Classifier) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 256.39 Td (Meta-Ensemble) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 256.39 Td (86.18%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 256.39 Td (85.42%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 256.39 Td (96.47%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 256.39 Td (90.71%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 256.39 Td (87.43%) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 234.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 239.39 Td (Random Forest \(Bagging\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 239.39 Td (Bagging) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 239.39 Td (86.18%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 239.39 Td (85.42%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 239.39 Td (96.47%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 239.39 Td (90.61%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 239.39 Td (86.35%) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 217.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 222.39 Td (AdaBoost Classifier) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 222.39 Td (Boosting) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 222.39 Td (85.37%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 222.39 Td (85.26%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 222.39 Td (95.29%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 222.39 Td (90.32%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 222.39 Td (87.11%) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 200.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 205.39 Td (Support Vector Classifier) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 205.39 Td (Baseline) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 205.39 Td (84.55%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 205.39 Td (84.38%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 205.39 Td (95.29%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 205.39 Td (89.84%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 205.39 Td (86.87%) Tj ET Q
+q 0.98 0.99 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 183.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 188.39 Td (Gradient Boosting \(GBM\)) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 188.39 Td (Boosting) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 188.39 Td (82.93%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 188.39 Td (83.33%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 188.39 Td (94.12%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 188.39 Td (88.27%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 188.39 Td (84.74%) Tj ET Q
+q 1.00 1.00 1.00 rg 0.88 0.90 0.94 RG 0.60 w 45.00 166.39 505.00 17.00 re B Q
+q 0.15 0.18 0.25 rg BT /F2 8 Tf 50.00 171.39 Td (Decision Tree) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 195.00 171.39 Td (Baseline) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 275.00 171.39 Td (82.11%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 330.00 171.39 Td (83.16%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 385.00 171.39 Td (92.94%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 440.00 171.39 Td (88.04%) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 8 Tf 495.00 171.39 Td (81.10%) Tj ET Q
+q 0.94 0.99 0.96 rg 0.85 0.88 0.94 RG 1.00 w 45.00 76.39 505.28 80.00 re B Q
+q 0.06 0.65 0.38 rg 45.00 76.39 4.00 80.00 re f Q
+q 0.06 0.65 0.38 rg BT /F2 9.5 Tf 57.00 141.39 Td (Key Research Finding) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 126.39 Td (The Soft Voting Ensemble achieved the top harmonic composite score, eliminating) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 113.89 Td (variance and reducing False Negatives to just 3 out of 123 test cases \(96.47% Recall\).) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 101.39 Td (Feature attribution shows Credit_History accounts for 46.2% of decision influence,) Tj ET Q
+q 0.20 0.25 0.35 rg BT /F1 8.5 Tf 57.00 88.89 Td (followed by Total_Income and LoanAmount \(~24%\).) Tj ET Q
+
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 7063 >>
+stream
+q 0.14 0.38 0.92 rg 45.00 816.89 505.28 2.00 re f Q
+q 0.40 0.45 0.55 rg BT /F3 8 Tf 45.00 803.89 Td (Loan Eligibility Prediction Using Ensemble Classification Techniques) Tj ET Q
+q 0.40 0.45 0.55 rg BT /F1 8.5 Tf 515.28 30.00 Td (Page 3) Tj ET Q
+q 0.50 0.55 0.65 rg BT /F1 8 Tf 45.00 30.00 Td (Department of Computer Science / Machine Learning Project Documentation) Tj ET Q
+q 0.85 0.88 0.92 RG 0.80 w 45.00 42.00 m 550.28 42.00 l S Q
+q 0.14 0.38 0.92 rg 45.00 774.89 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 777.89 Td (7. Web Application Architecture \(Flask\)) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 771.89 m 550.28 771.89 l S Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 761.89 Td (The production application is implemented in Flask \(Python\), providing 5 core functional) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9.5 Tf 45.00 748.39 Td (modules:) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 729.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 730.89 Td (Interactive Form & Live Calculator \(/\): Modern Bootstrap 5 interface with real-time) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 718.39 Td (JavaScript updating EMI and Debt Burden gauges dynamically as the user types.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 702.89 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 703.89 Td (Explainable AI Verdict \(/predict\): Provides transparent factor attribution \(credit) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 691.39 Td (rating, affordability, co-borrower buffer\) and tailored recommendations for rejected) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 678.89 Td (borrowers.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 663.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 664.39 Td (Institutional Batch Processing \(/batch\): Allows bank credit officers to upload bulk CSV) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 651.89 Td (files and exports annotated predictions with risk tiers \(Low, Moderate, High\).) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 636.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 637.39 Td (Analytics Dashboard \(/analytics\): Renders live benchmark tables, confusion matrices, and) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 624.89 Td (feature importance bar plots.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 609.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 610.39 Td (Production REST API \(/api/predict\): Standard JSON REST API enabling external integration) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 597.89 Td (with mobile banking apps.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 566.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 569.39 Td (8. Multi-Device & Cloud Deployment) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 563.39 m 550.28 563.39 l S Q
+q 0.14 0.38 0.92 rg 48.00 552.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 553.39 Td (Local Area Network Access: Server binds to 0.0.0.0:5000, allowing all phones, laptops,) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 540.89 Td (and PCs on the local Wi-Fi to access the application via local IP.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 525.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 526.39 Td (Cloudflare Quick Tunnel: Integrated cloudflared.exe binary provides a direct, clean) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 513.89 Td (public link \(https://*.trycloudflare.com\) with zero warnings and no passwords.) Tj ET Q
+q 0.14 0.38 0.92 rg 48.00 498.39 3.50 3.50 re f Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 499.39 Td (24/7 Cloud Hosting: Pre-configured with Procfile, wsgi.py, and requirements.txt for) Tj ET Q
+q 0.15 0.18 0.25 rg BT /F1 9 Tf 59.00 486.89 Td (1-click deployment on Render.com or PythonAnywhere.) Tj ET Q
+q 0.14 0.38 0.92 rg 45.00 455.39 4.00 15.00 re f Q
+q 0.06 0.12 0.28 rg BT /F2 12.5 Tf 55.00 458.39 Td (9. Viva Voce & Interview Defense Guide) Tj ET Q
+q 0.88 0.90 0.94 RG 1.00 w 45.00 452.39 m 550.28 452.39 l S Q
+q 0.10 0.25 0.60 rg BT /F2 9 Tf 45.00 442.39 Td (Q: Why was Ensemble Learning used instead of a single Decision Tree?) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 429.39 Td (    A single Decision Tree suffers from high variance and overfits training noise. Bagging) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 417.89 Td (    \(Random Forest\) reduces variance by averaging decorrelated trees, while Boosting corrects) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 406.39 Td (    sequential errors. Our Soft Voting Ensemble aggregates diverse families to boost accuracy) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 394.89 Td (    from 82.11% to 86.99% and F1 to 91.11%.) Tj ET Q
+q 0.10 0.25 0.60 rg BT /F2 9 Tf 45.00 378.39 Td (Q: Why is Accuracy an insufficient standalone metric for this dataset?) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 365.39 Td (    The dataset has a 68.7% approval class imbalance. A naive model that approves every) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 353.89 Td (    application would achieve 68.7% accuracy while completely failing to identify credit) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 342.39 Td (    default risk. Therefore, we prioritized Recall \(96.47%\), F1-Score \(91.11%\), and ROC-AUC) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 330.89 Td (    \(88.05%\).) Tj ET Q
+q 0.10 0.25 0.60 rg BT /F2 9 Tf 45.00 314.39 Td (Q: How did you prevent data leakage during preprocessing?) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 301.39 Td (    We performed an 80/20 Stratified Split strictly before fitting any transformers. All) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 289.89 Td (    numerical median imputers, standard scalers, and categorical one-hot encoders were bundled) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 278.39 Td (    inside a Scikit-Learn ColumnTransformer and Pipeline, fitting exclusively on training data) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 266.89 Td (    folds.) Tj ET Q
+q 0.10 0.25 0.60 rg BT /F2 9 Tf 45.00 250.39 Td (Q: What novel features did you engineer?) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 237.39 Td (    We created 5 domain-specific banking features: Total Household Income, Estimated Monthly) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 225.89 Td (    Installment \(EMI\), Discretionary Balance Income, Debt-to-Income \(DTI\) ratio, and) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 214.39 Td (    log-transformed monetary values.) Tj ET Q
+q 0.10 0.25 0.60 rg BT /F2 9 Tf 45.00 197.89 Td (Q: What makes this project different from existing loan prediction repositories online?) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 184.89 Td (    Unlike generic black-box projects that print a binary 'Approved/Rejected', our system) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 173.39 Td (    adds Explainable AI \(factor attribution and counterfactual recourse\), real-time) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 161.89 Td (    client-side financial ratio calculation, institutional batch CSV processing, and) Tj ET Q
+q 0.20 0.22 0.28 rg BT /F1 8.5 Tf 45.00 150.39 Td (    production-ready REST APIs.) Tj ET Q
+
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000432 00000 n 
+0000000584 00000 n 
+0000009244 00000 n 
+0000009396 00000 n 
+0000021174 00000 n 
+0000021328 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+28444
+%%EOF

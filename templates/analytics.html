@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Ensemble Model Performance Analytics | LoanPredict AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold text-navy-dark mb-1">
+                <i class="bi bi-graph-up text-primary me-2"></i> Ensemble ML Performance & Analytics
+            </h2>
+            <p class="text-secondary mb-0">
+                Rigorous empirical comparison of Baseline vs Bagging, Boosting, Voting, and Stacking ensemble techniques.
+            </p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <span class="badge bg-primary px-3 py-2 fs-6">
+                Champion Model: {{ metadata.best_model_name }}
+            </span>
+        </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="custom-card p-3 h-100">
+                <div class="calc-stat-label">Holdout Accuracy</div>
+                <div class="calc-stat-val text-primary">{{ (metadata.best_metrics.Accuracy * 100)|round(1) }}%</div>
+                <div class="small text-muted">Holdout Test Set (20%)</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="custom-card p-3 h-100">
+                <div class="calc-stat-label">Champion F1-Score</div>
+                <div class="calc-stat-val text-emerald">{{ (metadata.best_metrics.F1_Score * 100)|round(1) }}%</div>
+                <div class="small text-muted">Harmonic Mean (Precision & Recall)</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="custom-card p-3 h-100">
+                <div class="calc-stat-label">Area Under ROC (ROC-AUC)</div>
+                <div class="calc-stat-val text-indigo" style="color: #6366f1;">{{ (metadata.best_metrics.ROC_AUC * 100)|round(1) }}%</div>
+                <div class="small text-muted">Discriminative Power</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="custom-card p-3 h-100">
+                <div class="calc-stat-label">5-Fold Stratified CV</div>
+                <div class="calc-stat-val text-dark">{{ (metadata.best_metrics.CV_F1_Mean * 100)|round(1) }}%</div>
+                <div class="small text-muted">&plusmn; {{ (metadata.best_metrics.CV_F1_Std * 100)|round(1) }}% standard deviation</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Model Comparison Table -->
+    <div class="custom-card mb-4 overflow-hidden">
+        <div class="card-header-clean d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold text-navy-dark mb-0">Comprehensive Model Benchmark Table</h5>
+                <small class="text-muted">Evaluated on identical Stratified splits and 5-Fold Cross-Validation</small>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table custom-table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Model Name</th>
+                        <th>Technique Category</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>ROC-AUC</th>
+                        <th>5-Fold CV (F1 &plusmn; Std)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, m in metadata.all_results.items() %}
+                    <tr class="{% if name == metadata.best_model_name %}table-primary fw-bold{% endif %}">
+                        <td>
+                            {{ name }}
+                            {% if name == metadata.best_model_name %}
+                                <span class="badge bg-primary ms-1"><i class="bi bi-trophy-fill"></i> Best</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if m.Is_Ensemble %}
+                                <span class="badge bg-success-subtle text-success">Ensemble</span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary">Baseline</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ (m.Accuracy * 100)|round(2) }}%</td>
+                        <td>{{ (m.Precision * 100)|round(2) }}%</td>
+                        <td>{{ (m.Recall * 100)|round(2) }}%</td>
+                        <td><strong>{{ (m.F1_Score * 100)|round(2) }}%</strong></td>
+                        <td>{{ (m.ROC_AUC * 100)|round(2) }}%</td>
+                        <td>{{ (m.CV_F1_Mean * 100)|round(2) }}% &plusmn; {{ (m.CV_F1_Std * 100)|round(2) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Visual Charts Grid -->
+    <div class="row g-4 mb-4">
+        <!-- Chart 1: Performance Benchmark -->
+        <div class="col-lg-12">
+            <div class="custom-card p-4">
+                <h5 class="fw-bold text-navy-dark mb-2">
+                    <i class="bi bi-bar-chart-fill text-primary me-2"></i> Model Performance Benchmark (Accuracy, F1-Score, ROC-AUC)
+                </h5>
+                <p class="text-muted small mb-3">Comparing baseline classifiers against bagging, boosting, voting, and stacking ensembles.</p>
+                <img src="{{ url_for('static', filename='images/model_comparison.png') }}" class="analytics-chart-img" alt="Model Comparison Chart">
+            </div>
+        </div>
+
+        <!-- Chart 2: Feature Importance -->
+        <div class="col-lg-7">
+            <div class="custom-card p-4 h-100">
+                <h5 class="fw-bold text-navy-dark mb-2">
+                    <i class="bi bi-stars text-primary me-2"></i> Top 10 Influential Features (Feature Importance)
+                </h5>
+                <p class="text-muted small mb-3">Relative contribution of engineered and demographic features in predicting loan approvals.</p>
+                <img src="{{ url_for('static', filename='images/feature_importance.png') }}" class="analytics-chart-img" alt="Feature Importance">
+            </div>
+        </div>
+
+        <!-- Chart 3: Confusion Matrix -->
+        <div class="col-lg-5">
+            <div class="custom-card p-4 h-100">
+                <h5 class="fw-bold text-navy-dark mb-2">
+                    <i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i> Confusion Matrix (Holdout Set)
+                </h5>
+                <p class="text-muted small mb-3">Evaluation on unseen test data for {{ metadata.best_model_name }}.</p>
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" class="analytics-chart-img" style="max-height: 380px; width: auto;" alt="Confusion Matrix">
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 4: EDA & Domain Patterns -->
+        <div class="col-lg-12">
+            <div class="custom-card p-4">
+                <h5 class="fw-bold text-navy-dark mb-2">
+                    <i class="bi bi-pie-chart-fill text-primary me-2"></i> Exploratory Data Analysis & Empirical Approval Patterns
+                </h5>
+                <p class="text-muted small mb-3">Distribution patterns demonstrating the pivotal role of Credit History and Property Area collateral.</p>
+                <img src="{{ url_for('static', filename='images/eda_distributions.png') }}" class="analytics-chart-img" alt="EDA Distributions">
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Guide: Ensemble Learning Methodologies -->
+    <div class="custom-card p-4 p-md-5 mb-4">
+        <h4 class="fw-bold text-navy-dark mb-3">
+            <i class="bi bi-mortarboard-fill text-primary me-2"></i> Understanding the Ensemble Learning Techniques
+        </h4>
+        <div class="row g-4 mt-1">
+            <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+                        <i class="bi bi-box-seam-fill fs-5"></i>
+                        <h6 class="mb-0 fw-bold">Bagging (Random Forest)</h6>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        Bootstrap Aggregation builds hundreds of decorrelated decision trees in parallel, averaging their predictions to drastically reduce model variance and prevent overfitting.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-success">
+                        <i class="bi bi-graph-up-arrow fs-5"></i>
+                        <h6 class="mb-0 fw-bold">Boosting (GBM & AdaBoost)</h6>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        Sequentially fits weak learners where each subsequent tree focuses on correcting the residual errors and misclassified borrowers made by preceding iterations.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-warning">
+                        <i class="bi bi-check2-all fs-5"></i>
+                        <h6 class="mb-0 fw-bold">Soft Voting Classifier</h6>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        Combines predictions from diverse families of models (Linear, Tree-based, Boosting) by computing the argmax of the weighted average predicted probabilities.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-danger">
+                        <i class="bi bi-layers-fill fs-5"></i>
+                        <h6 class="mb-0 fw-bold">Stacking Meta-Learner</h6>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        A two-tier ensemble architecture: level-0 models generate cross-validated out-of-fold probability predictions, which serve as meta-features for an executive meta-classifier.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

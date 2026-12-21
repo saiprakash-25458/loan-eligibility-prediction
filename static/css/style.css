@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Loan Eligibility Prediction System - Modern Professional Theme
+   ========================================================================== */
+
+:root {
+    --bg-main: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    --navy-dark: #0f172a;
+    --navy-card: #1e293b;
+    --navy-light: #334155;
+    
+    --primary-blue: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-subtle: #eff6ff;
+    
+    --emerald-green: #10b981;
+    --emerald-subtle: #ecfdf5;
+    --emerald-dark: #065f46;
+    
+    --rose-red: #ef4444;
+    --rose-subtle: #fef2f2;
+    --rose-dark: #991b1b;
+    
+    --amber-orange: #f59e0b;
+    --amber-subtle: #fffbeb;
+    
+    --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --card-hover-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.12), 0 10px 15px -3px rgba(15, 23, 42, 0.06);
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.bg-dark-navy {
+    background-color: var(--navy-dark) !important;
+}
+
+.brand-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.text-primary-light {
+    color: #93c5fd !important;
+}
+
+.text-emerald {
+    color: #10b981 !important;
+}
+
+.bg-emerald-subtle {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+.text-xs {
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+/* Card Styling */
+.custom-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-card:hover {
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-header-clean {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem 1.5rem;
+}
+
+/* Hero Section */
+.hero-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 2.75rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--navy-light);
+    margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.input-group-text {
+    background-color: #f1f5f9;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Quick Fill Buttons */
+.btn-quick-fill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Metric / Calculator Sidebar */
+.calculator-box {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.calc-stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.calc-stat-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+}
+
+/* Prediction Result Badge */
+.decision-card {
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.decision-approved {
+    background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    color: var(--emerald-dark);
+}
+
+.decision-rejected {
+    background: linear-gradient(145deg, #fef2f2 0%, #fee2e2 100%);
+    border: 2px solid #ef4444;
+    color: var(--rose-dark);
+}
+
+.decision-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.decision-approved .decision-icon {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.decision-rejected .decision-icon {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+/* Factor Cards */
+.factor-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.factor-card:hover {
+    transform: translateY(-2px);
+}
+
+.factor-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+/* Recommendation list */
+.recommendation-item {
+    background-color: #ffffff;
+    border-left: 4px solid var(--primary-blue);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* Table styling */
+.custom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.custom-table th {
+    background-color: #f1f5f9;
+    color: var(--navy-light);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.9rem 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.custom-table td {
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.92rem;
+}
+
+.custom-table tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Analytics Chart Images */
+.analytics-chart-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}

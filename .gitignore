@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local tunnel binary (Windows-only, 55 MB)
+cloudflared.exe
+
+# Generated runtime batch upload output
+data/last_batch_result.csv
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/

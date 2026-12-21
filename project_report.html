@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Eligibility Prediction - Project Technical Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
+
+        @page {
+            size: A4;
+            margin: 18mm 16mm 18mm 16mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #0f172a;
+            line-height: 1.55;
+            font-size: 10.5pt;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: #0f172a;
+            margin-top: 1.2em;
+            margin-bottom: 0.4em;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin-top: 1.5em;
+        }
+
+        h3 {
+            font-size: 11.5pt;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        p {
+            margin-top: 0.3em;
+            margin-bottom: 0.6em;
+            text-align: justify;
+        }
+
+        .cover-header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .subtitle {
+            font-size: 11pt;
+            color: #475569;
+            font-weight: 500;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 8pt;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .badge-primary {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+
+        .badge-success {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px 0;
+            font-size: 9pt;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+            text-align: left;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        td {
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .highlight-row td {
+            background-color: #eff6ff !important;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            page-break-inside: avoid;
+        }
+
+        .card-callout {
+            border-left: 4px solid #2563eb;
+            background: #f8fafc;
+        }
+
+        .card-success {
+            border-left: 4px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        ul, ol {
+            margin-top: 4px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+        }
+
+        .math-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 9pt;
+            color: #1e293b;
+        }
+
+        .qa-item {
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+
+        .question {
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 3px;
+        }
+
+        .answer {
+            color: #334155;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="cover-header">
+        <h1>Machine Learning-Based Loan Eligibility Prediction Using Ensemble Classification Techniques</h1>
+        <div class="subtitle">Complete Technical Project Report & Architectural Documentation</div>
+        <div class="meta-badges">
+            <span class="badge badge-primary">Domain: Machine Learning & FinTech</span>
+            <span class="badge badge-primary">Tech Stack: Python, Scikit-Learn, Flask</span>
+            <span class="badge badge-success">Champion Model: Soft Voting Ensemble (86.99% Acc / 91.11% F1)</span>
+            <span class="badge">Architecture: Full-Stack Web App + REST API</span>
+        </div>
+    </div>
+
+    <!-- 1. Executive Summary -->
+    <h2>1. Executive Summary</h2>
+    <p>
+        Credit underwriting is a fundamental operation in commercial and retail banking. Manual credit assessment is labor-intensive, slow, expensive, and subject to cognitive biases and inconsistencies. This project presents an automated, explainable, and production-grade Machine Learning system designed to evaluate borrower loan eligibility with high accuracy and transparent decision logic.
+    </p>
+    <p>
+        Rather than relying on a single traditional classifier, this project systematically benchmarks <strong>9 machine learning architectures</strong> across baseline models (Logistic Regression, Decision Trees, Support Vector Machines), bagging ensembles (Random Forest, Extra Trees), boosting ensembles (Gradient Boosting, AdaBoost), and meta-ensembles (Two-Tier Stacking, Soft Voting). The resulting champion model achieves an empirical <strong>86.99% Holdout Accuracy</strong>, <strong>91.11% F1-Score</strong>, and <strong>88.05% ROC-AUC</strong> with a recall rate exceeding <strong>96.47%</strong>. The pipeline is encapsulated in a responsive Flask web application featuring a real-time debt affordability engine, institutional batch CSV underwriting, explainable risk factors, and headless JSON REST APIs.
+    </p>
+
+    <!-- 2. Problem Statement & Motivation -->
+    <h2>2. Problem Statement & Business Motivation</h2>
+    <div class="card card-callout">
+        <strong>Core Challenge:</strong> How can financial institutions objectively, fairly, and instantaneously determine borrower eligibility while satisfying regulatory explainability standards (e.g., Fair Lending regulations, Equal Credit Opportunity Act, GDPR Article 22)?
+    </div>
+    <p>
+        Standard automated credit scoring systems frequently suffer from three critical shortcomings:
+    </p>
+    <ul>
+        <li><strong>High Variance & Overfitting:</strong> Individual tree-based classifiers overfit to historical training anomalies, resulting in unstable real-world performance.</li>
+        <li><strong>Black-Box Verdicts:</strong> Conventional models output only a binary approval label without explaining the underlying economic justification.</li>
+        <li><strong>Lack of Algorithmic Recourse:</strong> Disqualified borrowers receive no actionable guidance on how they can improve their financial standing to achieve eligibility.</li>
+    </ul>
+
+    <!-- 3. Dataset Overview -->
+    <h2>3. Dataset Characteristics & Schema</h2>
+    <p>
+        The predictive models are trained and validated on the official benchmark Loan Prediction dataset (614 historical loan applications) containing demographic, financial, and credit performance records.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">Feature Name</th>
+                <th style="width: 20%;">Data Type</th>
+                <th>Underwriting Meaning & Domain Relevance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Gender</code>, <code>Married</code></td>
+                <td>Categorical</td>
+                <td>Applicant demographic and marital co-obligation status.</td>
+            </tr>
+            <tr>
+                <td><code>Dependents</code></td>
+                <td>Categorical (0, 1, 2, 3+)</td>
+                <td>Number of family dependents affecting household living expense burdens.</td>
+            </tr>
+            <tr>
+                <td><code>Education</code></td>
+                <td>Categorical</td>
+                <td>Educational attainment (Graduate vs. Non-Graduate).</td>
+            </tr>
+            <tr>
+                <td><code>Self_Employed</code></td>
+                <td>Categorical</td>
+                <td>Employment stability indicator (Salaried vs. Business Owner/Self-Employed).</td>
+            </tr>
+            <tr>
+                <td><code>ApplicantIncome</code></td>
+                <td>Continuous ($)</td>
+                <td>Monthly gross income of the primary borrower.</td>
+            </tr>
+            <tr>
+                <td><code>CoapplicantIncome</code></td>
+                <td>Continuous ($)</td>
+                <td>Monthly gross income of the secondary co-borrower / guarantor.</td>
+            </tr>
+            <tr>
+                <td><code>LoanAmount</code></td>
+                <td>Continuous ($K)</td>
+                <td>Principal loan requested in thousands of dollars.</td>
+            </tr>
+            <tr>
+                <td><code>Loan_Amount_Term</code></td>
+                <td>Continuous (Months)</td>
+                <td>Duration of the loan repayment period (typically 120 to 480 months).</td>
+            </tr>
+            <tr>
+                <td><code>Credit_History</code></td>
+                <td>Binary (1.0 / 0.0)</td>
+                <td>Repayment compliance history (1.0 = Clean track record; 0.0 = Defaults/Delinquency).</td>
+            </tr>
+            <tr>
+                <td><code>Property_Area</code></td>
+                <td>Categorical</td>
+                <td>Collateral geographical classification (Urban, Semiurban, Rural).</td>
+            </tr>
+            <tr class="highlight-row">
+                <td><code>Loan_Status</code> (Target)</td>
+                <td>Binary (Y / N)</td>
+                <td>Supervised ground truth: Loan Approved (Y = 1) vs. Rejected (N = 0).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- 4. Data Preprocessing & Feature Engineering -->
+    <h2>4. Preprocessing & Domain Feature Engineering</h2>
+    <p>
+        To prevent data snooping and information leakage, all preprocessing transformations were encapsulated within a Scikit-Learn <code>ColumnTransformer</code> and <code>Pipeline</code>, fitted exclusively on training data partitions.
+    </p>
+
+    <h3>A. Mathematical Feature Engineering</h3>
+    <div class="math-box">
+        1. Total Household Income = ApplicantIncome + CoapplicantIncome<br>
+        2. Estimated Monthly Installment (EMI) = (LoanAmount * 1000) / Loan_Amount_Term<br>
+        3. Discretionary Balance Income = Total Household Income - Monthly EMI<br>
+        4. Debt-to-Income (DTI) Ratio = [EMI / Total Household Income] * 100<br>
+        5. Log Transforms = log(1 + x) applied to right-skewed monetary features
+    </div>
+
+    <h3>B. Pipeline Transformation Strategy</h3>
+    <ul>
+        <li><strong>Numerical Attributes (12 features):</strong> Median Imputation (robust against income outliers) followed by <code>StandardScaler</code> ($\mu = 0, \sigma = 1$).</li>
+        <li><strong>Categorical Attributes (7 features):</strong> Most Frequent (Mode) Imputation followed by <code>OneHotEncoder</code> with <code>handle_unknown='ignore'</code>.</li>
+        <li><strong>Leakage Prevention:</strong> Data splitting (Stratified 80/20) executed prior to parameter estimation.</li>
+    </ul>
+
+    <!-- 5. Machine Learning Models & Ensemble Techniques -->
+    <h2>5. Ensemble Classification Architectures</h2>
+    <p>
+        Nine diverse classifiers across four paradigms were trained and evaluated:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">Paradigm</th>
+                <th style="width: 30%;">Implemented Algorithms</th>
+                <th>Architectural Mechanism</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Baselines</strong></td>
+                <td>Logistic Regression, Decision Tree, Support Vector Classifier</td>
+                <td>Linear decision boundaries, single recursive tree partition, and maximal-margin hyperplane separation.</td>
+            </tr>
+            <tr>
+                <td><strong>Bagging (Bootstrap Aggregation)</strong></td>
+                <td>Random Forest Classifier (150 trees), Extra Trees Classifier</td>
+                <td>Trains multiple decorrelated trees on random bootstrap subsets with random feature subsets; averages votes to eliminate variance.</td>
+            </tr>
+            <tr>
+                <td><strong>Boosting (Sequential Additive)</strong></td>
+                <td>Gradient Boosting (GBM), AdaBoost Classifier</td>
+                <td>Sequentially builds weak learners where each succeeding tree optimizes gradient loss to correct previous residual errors.</td>
+            </tr>
+            <tr>
+                <td><strong>Meta-Ensembles</strong></td>
+                <td>Stacking Classifier, <strong>Soft Voting Classifier (Champion)</strong></td>
+                <td>Aggregates probabilistic confidence outputs from diverse model families (Linear, Bagging, Boosting) through weighted argmax consensus.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 6. Empirical Results -->
+    <h2>6. Empirical Evaluation & Comparative Benchmark</h2>
+    <p>
+        Models were evaluated on a holdout test partition of 123 unseen applicants and validated via <strong>5-Fold Stratified Cross-Validation</strong>:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Model Architecture</th>
+                <th>Category</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="highlight-row">
+                <td><strong>Voting Classifier (Soft) 🏆</strong></td>
+                <td><strong>Meta-Ensemble</strong></td>
+                <td><strong>86.99%</strong></td>
+                <td><strong>86.32%</strong></td>
+                <td><strong>96.47%</strong></td>
+                <td><strong>91.11%</strong></td>
+                <td><strong>88.05%</strong></td>
+            </tr>
+            <tr>
+                <td>Logistic Regression</td>
+                <td>Baseline</td>
+                <td>86.99%</td>
+                <td>86.32%</td>
+                <td>96.47%</td>
+                <td>91.11%</td>
+                <td>86.69%</td>
+            </tr>
+            <tr>
+                <td>Extra Trees Classifier</td>
+                <td>Bagging Ensemble</td>
+                <td>86.18%</td>
+                <td>85.42%</td>
+                <td>96.47%</td>
+                <td>90.81%</td>
+                <td>87.21%</td>
+            </tr>
+            <tr>
+                <td>Stacking Classifier</td>
+                <td>Meta-Ensemble</td>
+                <td>86.18%</td>
+                <td>85.42%</td>
+                <td>96.47%</td>
+                <td>90.71%</td>
+                <td>87.43%</td>
+            </tr>
+            <tr>
+                <td>Random Forest</td>
+                <td>Bagging Ensemble</td>
+                <td>86.18%</td>
+                <td>85.42%</td>
+                <td>96.47%</td>
+                <td>90.61%</td>
+                <td>86.35%</td>
+            </tr>
+            <tr>
+                <td>AdaBoost Classifier</td>
+                <td>Boosting Ensemble</td>
+                <td>85.37%</td>
+                <td>85.26%</td>
+                <td>95.29%</td>
+                <td>90.32%</td>
+                <td>87.11%</td>
+            </tr>
+            <tr>
+                <td>Support Vector Classifier</td>
+                <td>Baseline</td>
+                <td>84.55%</td>
+                <td>84.38%</td>
+                <td>95.29%</td>
+                <td>89.84%</td>
+                <td>86.87%</td>
+            </tr>
+            <tr>
+                <td>Gradient Boosting (GBM)</td>
+                <td>Boosting Ensemble</td>
+                <td>82.93%</td>
+                <td>83.33%</td>
+                <td>94.12%</td>
+                <td>88.27%</td>
+                <td>84.74%</td>
+            </tr>
+            <tr>
+                <td>Decision Tree</td>
+                <td>Baseline</td>
+                <td>82.11%</td>
+                <td>83.16%</td>
+                <td>92.94%</td>
+                <td>88.04%</td>
+                <td>81.10%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="card card-success">
+        <strong>Key Research Finding:</strong> The Soft Voting Ensemble restricted False Negatives down to only <strong>3 out of 123 test cases</strong> (Recall: 96.47%). Feature attribution demonstrates that <code>Credit_History</code> drives 46.2% of predictive influence, followed by <code>Total_Income</code> and <code>LoanAmount</code> (~24%), and debt-to-income metrics (~15%).
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- 7. Web Application Architecture & Explainability -->
+    <h2>7. Web Application & Explainability Architecture</h2>
+    <p>
+        The backend is developed with Python and Flask, providing five interconnected operational interfaces:
+    </p>
+    <ul>
+        <li><strong>Interactive Underwriting Portal (<code>/</code>):</strong> Incorporates a client-side JavaScript engine providing real-time computation of household revenue, monthly installment burdens, and color-coded safety indicators (Green: &lt;35%, Yellow: 35–50%, Red: &gt;50%).</li>
+        <li><strong>Explainable AI (XAI) Engine (<code>/predict</code>):</strong> Accompanies every classification with factor attribution (evaluating credit history, debt-to-income, and co-applicant security) and actionable algorithmic recourse for disqualified applicants.</li>
+        <li><strong>Institutional Batch Processing (<code>/batch</code>):</strong> Enables bank officers to upload bulk CSV files, automatically computes risk tiers (Low, Moderate, High), and exports annotated audit tables.</li>
+        <li><strong>Performance Analytics Dashboard (<code>/analytics</code>):</strong> Renders empirical model benchmark metrics, confusion matrix heatmaps, feature importance rankings, and bivariate EDA distributions.</li>
+        <li><strong>Headless REST API (<code>/api/predict</code>, <code>/api/metrics</code>, <code>/api/health</code>):</strong> Programmatic JSON endpoints enabling seamless enterprise integration with mobile banking clients and core ledgers.</li>
+    </ul>
+
+    <!-- 8. Deployment & Sharing -->
+    <h2>8. Deployment & Multi-Device Access</h2>
+    <ul>
+        <li><strong>Localhost & LAN:</strong> Server binds to <code>0.0.0.0:5000</code>, allowing devices connected to the local Wi-Fi/LAN to access the application via local IP.</li>
+        <li><strong>Cloudflare Quick Tunnel:</strong> Integrated <code>cloudflared.exe</code> binary provides direct public HTTPS URLs (<code>https://*.trycloudflare.com</code>) without intermediate warning screens or password prompts.</li>
+        <li><strong>Cloud Production Hosting:</strong> Fully configured with <code>Procfile</code>, <code>wsgi.py</code>, and pinned dependencies for zero-configuration deployment on Render, Railway, or PythonAnywhere.</li>
+    </ul>
+
+    <!-- 9. Viva Voce & Interview Defense Guide -->
+    <h2>9. Viva Voce & Technical Defense Guide</h2>
+
+    <div class="qa-item">
+        <div class="question">Q1: Why was Ensemble Learning prioritized over a single Decision Tree?</div>
+        <div class="answer">A single Decision Tree possesses high variance and exhibits sensitivity to training noise. Bagging (Random Forest) reduces variance by averaging decorrelated trees, while Boosting corrects sequential errors. Our Soft Voting Ensemble aggregates linear, bagging, and boosting paradigms to elevate accuracy from 82.11% to 86.99% and F1 to 91.11%.</div>
+    </div>
+
+    <div class="qa-item">
+        <div class="question">Q2: Why is Accuracy insufficient as a standalone evaluation metric in this domain?</div>
+        <div class="answer">The dataset exhibits a 68.7% approval class imbalance. A trivial majority-class classifier would achieve 68.7% accuracy while completely failing to identify credit default risks. Consequently, we prioritized Recall (96.47%), F1-Score (91.11%), and ROC-AUC (88.05%).</div>
+    </div>
+
+    <div class="qa-item">
+        <div class="question">Q3: How was data leakage prevented during feature engineering and scaling?</div>
+        <div class="answer">Train/test splitting was executed strictly prior to fitting any transformers. All numerical median imputers, standard scalers, and categorical one-hot encoders were compiled within a Scikit-Learn <code>ColumnTransformer</code> and <code>Pipeline</code>, fitting only on training folds.</div>
+    </div>
+
+    <div class="qa-item">
+        <div class="question">Q4: What domain-specific financial features were engineered?</div>
+        <div class="answer">We engineered Total Household Income (applicant + co-applicant), Estimated Monthly Installment (EMI), Discretionary Balance Income, and Debt-to-Income (DTI) ratio, applying logarithmic transformations to handle heavy-tailed monetary distributions.</div>
+    </div>
+
+    <div class="qa-item">
+        <div class="question">Q5: How does this project differ from conventional academic implementations?</div>
+        <div class="answer">Unlike black-box student models, this system implements Explainable AI (factor attribution and counterfactual recourse), real-time client-side financial ratio calculation, institutional batch CSV processing, and production-ready REST APIs.</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+Loan_ID,Gender,Married,Dependents,Education,Self_Employed,ApplicantIncome,CoapplicantIncome,LoanAmount,Loan_Amount_Term,Credit_History,Property_Area
+LP_TEST_001,Male,Yes,1,Graduate,No,5800,2200,130,360,1.0,Semiurban
+LP_TEST_002,Female,No,0,Graduate,No,4200,0,95,360,1.0,Urban
+LP_TEST_003,Male,Yes,2,Not Graduate,Yes,2500,0,220,180,0.0,Rural
+LP_TEST_004,Male,No,0,Graduate,No,7500,3200,180,360,1.0,Urban
+LP_TEST_005,Female,Yes,3+,Graduate,Yes,8900,1500,250,360,1.0,Semiurban
+LP_TEST_006,Male,No,1,Not Graduate,No,1800,1200,170,240,0.0,Rural
+LP_TEST_007,Female,No,0,Graduate,Yes,6200,0,140,360,1.0,Semiurban
+LP_TEST_008,Male,Yes,0,Graduate,No,3500,2000,110,360,1.0,Urban

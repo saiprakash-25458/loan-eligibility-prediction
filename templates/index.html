@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Eligibility Prediction | Apply Online{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Banner -->
+    <div class="hero-gradient">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 mb-2">
+                    <i class="bi bi-cpu-fill me-1"></i> Advanced Machine Learning
+                </span>
+                <h1 class="display-6 fw-bold mb-2">Machine Learning-Based Loan Eligibility Prediction</h1>
+                <p class="lead text-light opacity-75 mb-3" style="font-size: 1.05rem;">
+                    Evaluate applicant eligibility using a production ensemble classification system combining Bagging, Boosting, and Stacking meta-models for instant, objective, and fair credit underwriting.
+                </p>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <span class="text-xs text-muted me-1">TRY QUICK DEMO PRESETS:</span>
+                    <button type="button" class="btn btn-sm btn-outline-light btn-quick-fill" onclick="fillSampleData('approved')">
+                        <i class="bi bi-check2-circle text-emerald"></i> Prime Borrower
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light btn-quick-fill" onclick="fillSampleData('rejected')">
+                        <i class="bi bi-x-circle text-danger"></i> High-Risk Profile
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light btn-quick-fill" onclick="fillSampleData('moderate')">
+                        <i class="bi bi-dash-circle text-warning"></i> Moderate Household
+                    </button>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block text-end">
+                <div class="p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-10 text-start shadow-sm">
+                    <div class="d-flex align-items-center gap-2 mb-2 text-primary-light">
+                        <i class="bi bi-shield-check fs-4"></i>
+                        <span class="fw-bold">Ensemble Architecture</span>
+                    </div>
+                    <ul class="list-unstyled small text-light opacity-90 mb-0">
+                        <li class="mb-1"><i class="bi bi-check2 text-emerald me-1"></i> Random Forest & Extra Trees</li>
+                        <li class="mb-1"><i class="bi bi-check2 text-emerald me-1"></i> Gradient & AdaBoost</li>
+                        <li class="mb-1"><i class="bi bi-check2 text-emerald me-1"></i> Soft Voting & Stacking Meta-Learner</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: Form + Live Calculator -->
+    <div class="row g-4">
+        <!-- Loan Application Form -->
+        <div class="col-lg-8">
+            <div class="custom-card p-4 p-md-5">
+                <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                    <div>
+                        <h4 class="mb-1 text-navy-dark">Applicant Information</h4>
+                        <p class="text-secondary small mb-0">Please input the applicant's demographic, financial, and loan details below.</p>
+                    </div>
+                    <span class="badge bg-light text-secondary border px-3 py-2">
+                        <i class="bi bi-lock-fill me-1"></i> Secure Form
+                    </span>
+                </div>
+
+                <form action="{{ url_for('predict') }}" method="POST" id="loanForm">
+                    <!-- Section 1: Demographics -->
+                    <div class="mb-4">
+                        <h6 class="text-uppercase text-muted fw-bold small tracking-wider mb-3">
+                            <i class="bi bi-person-badge me-1"></i> 1. Personal & Household Profile
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="Gender" class="form-label">Gender</label>
+                                <select class="form-select" id="Gender" name="Gender" required>
+                                    <option value="Male" selected>Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Married" class="form-label">Marital Status</label>
+                                <select class="form-select" id="Married" name="Married" required>
+                                    <option value="Yes" selected>Married (Yes)</option>
+                                    <option value="No">Unmarried (No)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Dependents" class="form-label">Dependents</label>
+                                <select class="form-select" id="Dependents" name="Dependents" required>
+                                    <option value="0" selected>0 Dependents</option>
+                                    <option value="1">1 Dependent</option>
+                                    <option value="2">2 Dependents</option>
+                                    <option value="3+">3+ Dependents</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Education" class="form-label">Education Status</label>
+                                <select class="form-select" id="Education" name="Education" required>
+                                    <option value="Graduate" selected>Graduate</option>
+                                    <option value="Not Graduate">Not Graduate</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Self_Employed" class="form-label">Employment Type</label>
+                                <select class="form-select" id="Self_Employed" name="Self_Employed" required>
+                                    <option value="No" selected>Salaried (Not Self Employed)</option>
+                                    <option value="Yes">Self Employed / Business Owner</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Financial Details -->
+                    <div class="mb-4">
+                        <h6 class="text-uppercase text-muted fw-bold small tracking-wider mb-3">
+                            <i class="bi bi-cash-stack me-1"></i> 2. Income & Loan Request
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="ApplicantIncome" class="form-label">Applicant Monthly Income ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="50" min="0" class="form-control" id="ApplicantIncome" name="ApplicantIncome" value="5000" placeholder="e.g. 5000" required>
+                                </div>
+                                <div class="form-text small">Primary applicant's gross monthly revenue.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="CoapplicantIncome" class="form-label">Co-Applicant Monthly Income ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="50" min="0" class="form-control" id="CoapplicantIncome" name="CoapplicantIncome" value="1500" placeholder="e.g. 1500">
+                                </div>
+                                <div class="form-text small">Enter 0 if there is no co-applicant.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="LoanAmount" class="form-label">Requested Loan Amount (in Thousands $)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="5" min="1" class="form-control" id="LoanAmount" name="LoanAmount" value="150" placeholder="e.g. 150 for $150,000" required>
+                                    <span class="input-group-text">k</span>
+                                </div>
+                                <div class="form-text small">Value 150 represents $150,000.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Loan_Amount_Term" class="form-label">Loan Repayment Term (Months)</label>
+                                <select class="form-select" id="Loan_Amount_Term" name="Loan_Amount_Term" required>
+                                    <option value="120">120 Months (10 Years)</option>
+                                    <option value="180">180 Months (15 Years)</option>
+                                    <option value="240">240 Months (20 Years)</option>
+                                    <option value="300">300 Months (25 Years)</option>
+                                    <option value="360" selected>360 Months (30 Years - Standard)</option>
+                                    <option value="480">480 Months (40 Years)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Credit & Property -->
+                    <div class="mb-4">
+                        <h6 class="text-uppercase text-muted fw-bold small tracking-wider mb-3">
+                            <i class="bi bi-shield-check me-1"></i> 3. Creditworthiness & Collateral
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="Credit_History" class="form-label">Credit History Guidelines</label>
+                                <select class="form-select" id="Credit_History" name="Credit_History" required>
+                                    <option value="1.0" selected>1.0 - Meets Guidelines (Good Credit / No Prior Default)</option>
+                                    <option value="0.0">0.0 - Does Not Meet Guidelines (Prior Defaults / Poor Credit)</option>
+                                </select>
+                                <div class="form-text small">Historical repayment track record.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="Property_Area" class="form-label">Property Location Area</label>
+                                <select class="form-select" id="Property_Area" name="Property_Area" required>
+                                    <option value="Semiurban" selected>Semiurban (High Approval Rate)</option>
+                                    <option value="Urban">Urban</option>
+                                    <option value="Rural">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg fw-semibold shadow-sm py-3">
+                            <i class="bi bi-lightning-charge-fill me-2"></i> Run Ensemble Eligibility Prediction
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Real-Time Financial Affordability Widget -->
+        <div class="col-lg-4">
+            <div class="custom-card p-4 sticky-top" style="top: 85px;">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-calculator-fill text-primary fs-5"></i>
+                    <h5 class="mb-0 text-navy-dark">Live Affordability Meter</h5>
+                </div>
+                <p class="text-muted small mb-4">
+                    Real-time financial ratio projection based on the current form values.
+                </p>
+
+                <div class="calculator-box mb-3">
+                    <div class="calc-stat-label">Total Household Income</div>
+                    <div class="calc-stat-val text-primary" id="calc-total-income">$6,500</div>
+                    <div class="small text-muted">Applicant + Co-applicant monthly</div>
+                </div>
+
+                <div class="calculator-box mb-3">
+                    <div class="calc-stat-label">Estimated Monthly Installment (EMI)</div>
+                    <div class="calc-stat-val text-dark" id="calc-emi">$417/mo</div>
+                    <div class="small text-muted">Principal repayment approximation</div>
+                </div>
+
+                <div class="calculator-box mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="calc-stat-label">EMI Burden Ratio</span>
+                        <span class="calc-stat-val fs-5 text-dark" id="calc-burden">6.4%</span>
+                    </div>
+                    <div class="progress mb-2" style="height: 10px;">
+                        <div id="calc-burden-bar" class="progress-bar bg-success" role="progressbar" style="width: 25%;"></div>
+                    </div>
+                    <div>
+                        <span id="calc-burden-badge" class="badge bg-success">Safe Affordability (&lt; 35%)</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 border small">
+                    <div class="fw-semibold text-navy-dark mb-1"><i class="bi bi-lightbulb text-warning me-1"></i> Underwriting Rule of Thumb</div>
+                    <p class="text-secondary mb-0">
+                        Institutional lenders strongly favor debt-to-income (EMI burden) ratios below <strong>35% - 40%</strong> paired with a clean <strong>Credit History (1.0)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

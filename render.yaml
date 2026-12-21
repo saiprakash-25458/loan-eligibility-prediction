@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: loan-eligibility-prediction
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python src/train.py
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true

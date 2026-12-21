@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Decision Result | LoanPredict AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Decision Banner -->
+            <div class="decision-card {{ 'decision-approved' if result.is_eligible else 'decision-rejected' }} mb-4 shadow-sm">
+                <div class="decision-icon">
+                    <i class="bi {{ 'bi-check-lg' if result.is_eligible else 'bi-x-lg' }}"></i>
+                </div>
+                <span class="badge {{ 'bg-success' if result.is_eligible else 'bg-danger' }} px-3 py-2 text-uppercase tracking-wider fw-bold mb-2">
+                    Official Decision
+                </span>
+                <h1 class="display-5 fw-bold mb-2">
+                    {{ 'CONGRATULATIONS! LOAN ELIGIBLE' if result.is_eligible else 'LOAN APPLICATION DECLINED' }}
+                </h1>
+                <p class="lead mb-3">
+                    {% if result.is_eligible %}
+                        Based on our multi-model ensemble evaluation, your application meets all primary underwriting and credit guidelines.
+                    {% else %}
+                        Based on automated institutional risk analysis, the requested loan parameters currently exceed standard risk thresholds.
+                    {% endif %}
+                </p>
+
+                <!-- Confidence & Model Info Badges -->
+                <div class="d-inline-flex flex-wrap justify-content-center gap-2 mt-2">
+                    <div class="bg-white bg-opacity-75 rounded-pill px-4 py-2 border shadow-xs d-flex align-items-center gap-2">
+                        <span class="text-muted small fw-semibold">Model Confidence:</span>
+                        <span class="fw-bold text-dark">{{ result.confidence }}%</span>
+                    </div>
+                    <div class="bg-white bg-opacity-75 rounded-pill px-4 py-2 border shadow-xs d-flex align-items-center gap-2">
+                        <span class="text-muted small fw-semibold">Evaluated By:</span>
+                        <span class="fw-bold text-dark">{{ result.model_used }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Probability Breakdown Bar -->
+            <div class="custom-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-navy-dark"><i class="bi bi-pie-chart-fill text-primary me-1"></i> Ensemble Probability Distribution</span>
+                    <span class="text-muted small">Binary Classification Output</span>
+                </div>
+                <div class="progress" style="height: 24px; border-radius: 12px; font-weight: 600;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ result.probability_approved }}%;">
+                        Approval Probability: {{ result.probability_approved }}%
+                    </div>
+                    <div class="progress-bar bg-danger" role="progressbar" style="width: {{ result.probability_rejected }}%;">
+                        Rejection Risk: {{ result.probability_rejected }}%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Profile Summary -->
+            <div class="custom-card p-4 mb-4">
+                <h5 class="text-navy-dark fw-bold mb-3 pb-2 border-bottom">
+                    <i class="bi bi-wallet2 text-primary me-1"></i> Evaluated Financial Profile
+                </h5>
+                <div class="row g-3">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="calculator-box">
+                            <div class="calc-stat-label">Total Monthly Income</div>
+                            <div class="calc-stat-val text-primary">{{ result.financials.total_income }}</div>
+                            <div class="small text-muted">Primary + Coapplicant</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="calculator-box">
+                            <div class="calc-stat-label">Requested Loan</div>
+                            <div class="calc-stat-val text-dark">{{ result.financials.loan_amount }}</div>
+                            <div class="small text-muted">Principal Capital</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="calculator-box">
+                            <div class="calc-stat-label">Estimated Monthly EMI</div>
+                            <div class="calc-stat-val text-dark">{{ result.financials.monthly_emi }}</div>
+                            <div class="small text-muted">{{ result.financials.loan_term }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="calculator-box">
+                            <div class="calc-stat-label">EMI Burden Ratio</div>
+                            <div class="calc-stat-val text-dark">{{ result.financials.emi_burden_pct }}</div>
+                            <div class="small text-muted">Discretionary: {{ result.financials.balance_income }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Underwriting Factors -->
+            <div class="custom-card p-4 mb-4">
+                <h5 class="text-navy-dark fw-bold mb-3 pb-2 border-bottom">
+                    <i class="bi bi-clipboard2-check-fill text-primary me-1"></i> Key Underwriting Factors
+                </h5>
+                <div class="row g-3">
+                    {% for factor in result.factors %}
+                        <div class="col-md-6">
+                            <div class="factor-card h-100">
+                                <div class="factor-icon-wrapper bg-{{ factor.color }}-subtle text-{{ factor.color }}">
+                                    <i class="bi {{ factor.icon }}"></i>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <h6 class="mb-0 fw-bold">{{ factor.name }}</h6>
+                                        <span class="badge bg-{{ factor.color }} small">{{ factor.status }}</span>
+                                    </div>
+                                    <p class="text-secondary small mb-0">{{ factor.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Actionable Recommendations -->
+            <div class="custom-card p-4 mb-4">
+                <h5 class="text-navy-dark fw-bold mb-3 pb-2 border-bottom">
+                    <i class="bi bi-lightbulb-fill text-warning me-1"></i> Underwriter Insights & Recommendations
+                </h5>
+                <div class="list-group list-group-flush">
+                    {% for rec in result.recommendations %}
+                        <div class="recommendation-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-arrow-right-circle-fill text-primary"></i>
+                                <span class="fw-medium text-dark">{{ rec }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Action Navigation Buttons -->
+            <div class="d-flex flex-wrap gap-3 justify-content-center pt-2">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-primary px-4 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-arrow-left me-1"></i> Check Another Loan
+                </a>
+                <a href="{{ url_for('analytics') }}" class="btn btn-primary px-4 py-2 rounded-pill fw-semibold shadow-sm">
+                    <i class="bi bi-graph-up-arrow me-1"></i> View Ensemble Performance Analytics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
